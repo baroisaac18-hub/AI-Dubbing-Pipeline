@@ -1,0 +1,97 @@
+{
+  "$comment": "示例配置：config.py 里全部默认值的快照，用于文档与外部覆盖计划（见 CONFIGURATION.md）。值写 null 表示“按 LANG 的语言对查表”，不是“没有值”。",
+  "lang": {
+    "source": "zh",
+    "target": "ar"
+  },
+  "video": {
+    "target_w": 1080,
+    "target_h": 1920,
+    "crop": "1080:1920:180:0",
+    "fps": 30,
+    "scale_if_needed": true
+  },
+  "ocr": {
+    "fps": 2.0,
+    "y0": 1000,
+    "y1": 1600,
+    "min_score": 0.45,
+    "lang": null,
+    "psm": 7,
+    "merge_gap_sec": 0.6,
+    "min_dur_sec": 0.35
+  },
+  "cards": {
+    "max_card_sec": 6.0,
+    "pad_sec": 0.05
+  },
+  "lines": {
+    "max_chars": 42,
+    "min_chars": 2,
+    "ratio_min": null,
+    "ratio_max": null,
+    "dubtable_min_zh": 4,
+    "skip_patterns": [
+      "剧情纯属虚构",
+      "树立正确",
+      "网微剧备字",
+      "如有雷同"
+    ],
+    "translation": {
+      "mode": "supplied",
+      "model": "gpt-4o-mini",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "DUB_TRANSLATE_API_KEY",
+      "timeout_sec": 60,
+      "batch_size": 20
+    }
+  },
+  "tts": {
+    "voice": null,
+    "rate": "+0%",
+    "volume": "+0%",
+    "silence_thresh_db": -45,
+    "silence_keep_sec": 0.03,
+    "loudnorm": "I=-17:TP=-1.5:LRA=11",
+    "sample_rate": 24000,
+    "max_tempo": 1.4
+  },
+  "separate": {
+    "model": "UVR-MDX-NET-Inst_HQ_3.onnx",
+    "providers": [],
+    "n_fft": 7680,
+    "hop": 1024,
+    "dim_f": 3072,
+    "dim_t": 256,
+    "chunk_sec": 12.0,
+    "overlap_sec": 1.0
+  },
+  "mix": {
+    "voice_gain_db": 0.0,
+    "bg_base_db": -3.0,
+    "duck_depth_db": -9.0,
+    "duck_attack_ms": 40,
+    "duck_release_ms": 260,
+    "haas_gain": 0.18,
+    "haas_delay_ms": 12,
+    "sample_rate": 48000
+  },
+  "encode": {
+    "vcodec": "libx264",
+    "crf": 21,
+    "preset": "medium",
+    "pix_fmt": "yuv420p",
+    "acodec": "aac",
+    "abitrate": "192k",
+    "loudnorm": "I=-14:TP=-1.5:LRA=11"
+  },
+  "qc": {
+    "min_duration_sec": 1.0,
+    "max_av_drift_ms": 120.0,
+    "min_voice_rms": 0.02,
+    "max_voice_peak": 0.98,
+    "min_coverage": 0.95,
+    "max_ratio_violation": 0.05,
+    "require_silence_tail_sec": 0.2
+  }
+}

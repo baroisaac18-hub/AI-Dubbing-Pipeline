@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cards.schema.json",
+  "title": "S3 subtitle cards",
+  "type": "object",
+  "required": [
+    "cards",
+    "stats"
+  ],
+  "properties": {
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "start",
+          "end",
+          "text",
+          "dur"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^C[0-9]{3,}$"
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string"
+          },
+          "dur": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "count",
+        "total_text_chars"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_text_chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_speech_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "avg_dur": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

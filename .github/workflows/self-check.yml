@@ -1,0 +1,37 @@
+name: self-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 语法校验
+        run: python -m compileall -q .
+
+      - name: 单元测试（S3/S4 逻辑）
+        run: python tests/unit/test_cards_and_lines.py
+
+      - name: 单元测试（语言对 + 推理设备选择 + 译文来源）
+        run: python tests/unit/test_languages_and_providers.py
+
+      - name: 质量测试（QC 契约 + 12 项闸门反向用例 + 身份绑定）
+        run: python tests/quality/test_gates.py
+
+      - name: 阶段契约反向测试（probe / ocr / cards / lines）
+        run: python tests/quality/test_stage_contracts.py
+
+      - name: 集成测试（数据流贯通）
+        run: python tests/integration/test_offline_flow.py
+
+  # 完整九阶段需 ffmpeg / tesseract / MDX 模型 / 真实源片，不在 CI 跑。
+  # CI 只守"参数契约、数据契约、阶段注册表"不退化。

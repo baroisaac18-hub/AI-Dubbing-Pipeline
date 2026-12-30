@@ -1,0 +1,25 @@
+# 运行中间产物（skills/ 是九阶段实现，必须入库，不要加回来；只忽略本地二进制）
+work/
+output/
+models/
+skills/bin/
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.png
+*.jpg
+
+# 译文与本地配置（含人工译稿，不入库）
+04_trans.tsv
+04_trans_supp.tsv
+.env
+*.token
+*secret*
+
+# 系统
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/

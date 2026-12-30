@@ -1,0 +1,26 @@
+# 核心（不依赖 torch）
+numpy>=1.24,<3
+
+# 推理。有 GPU 时换成对应变体，代码会自动挑到加速器（见 pipeline/runtime/providers.py）：
+#   NVIDIA : onnxruntime-gpu      → CUDAExecutionProvider
+#   Windows: onnxruntime-directml → DmlExecutionProvider
+#   macOS  : onnxruntime-silicon  → CoreMLExecutionProvider
+# 只有 CPU 时装下面这个即可，行为与改造前一致。
+onnxruntime>=1.16
+
+# OCR
+pytesseract>=0.3.10
+Pillow>=10.0
+
+# TTS
+edge-tts>=6.1.9
+
+# 说明：
+#   ffmpeg / ffprobe / tesseract 为系统级依赖，不在 pip 中：
+#     Debian: apt install ffmpeg tesseract-ocr
+#   tesseract 语言包按 config.LANG["source"] 装，缺包会在 S2 抽帧前报错：
+#     apt install tesseract-ocr-chi-sim   # zh（默认）
+#     apt install tesseract-ocr-ara       # ar
+#     apt install tesseract-ocr-eng       # en（通常已内置）
+#   刻意不引入：torch / demucs / librosa / numba（体积与内存不允许）
+#   模型翻译用标准库 urllib，不引入 requests / openai SDK。

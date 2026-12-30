@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lines.schema.json",
+  "title": "S4 localized lines",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "start",
+      "end",
+      "dur",
+      "zh",
+      "ar",
+      "dubtable",
+      "ratio_ok",
+      "ready"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "start": {
+        "type": "number",
+        "minimum": 0
+      },
+      "end": {
+        "type": "number",
+        "minimum": 0
+      },
+      "dur": {
+        "type": "number",
+        "minimum": 0
+      },
+      "zh": {
+        "type": "string",
+        "description": "源文（字段名 zh 为历史遗留，含义是源语言文本）"
+      },
+      "ar": {
+        "type": "string",
+        "description": "译文（字段名 ar 为历史遗留，含义是目标语言文本）"
+      },
+      "dubtable": {
+        "type": "boolean"
+      },
+      "ratio": {
+        "type": "number",
+        "minimum": 0
+      },
+      "ratio_ok": {
+        "type": "boolean"
+      },
+      "ready": {
+        "type": "boolean"
+      },
+      "src_lang": {
+        "type": "string",
+        "description": "源语言代码，如 zh"
+      },
+      "tgt_lang": {
+        "type": "string",
+        "description": "目标语言代码，如 ar"
+      },
+      "dir": {
+        "type": "string",
+        "enum": [
+          "rtl",
+          "ltr"
+        ],
+        "description": "目标语言书写方向"
+      },
+      "trans_source": {
+        "type": "string",
+        "enum": [
+          "supplied",
+          "supplied_supp",
+          "model",
+          "missing"
+        ],
+        "description": "这句译文是谁给的；missing 表示缺译，不会被配音"
+      }
+    }
+  }
+}

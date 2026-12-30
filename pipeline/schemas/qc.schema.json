@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "qc.schema.json",
+  "title": "S9 quality report",
+  "type": "object",
+  "required": [
+    "identity",
+    "overall",
+    "gates"
+  ],
+  "properties": {
+    "overall": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "threshold",
+          "pass"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^G[0-9]{2}_"
+          },
+          "value": {},
+          "threshold": {
+            "type": "string"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          },
+          "blocked": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "source_sha256",
+        "config_sha256",
+        "generated_at",
+        "versions"
+      ],
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "generated_at": {
+          "type": "string",
+          "minLength": 10
+        },
+        "versions": {
+          "type": "object",
+          "required": [
+            "python",
+            "ffmpeg",
+            "tesseract"
+          ],
+          "properties": {
+            "python": {
+              "type": "string"
+            },
+            "ffmpeg": {
+              "type": "string"
+            },
+            "tesseract": {
+              "type": "string"
+            },
+            "onnxruntime": {
+              "type": "string",
+              "description": "onnxruntime 版本；未安装时为 unavailable"
+            }
+          }
+        },
+        "languages": {
+          "type": "object",
+          "description": "这次跑的语言对，以及由它推导出来的 OCR 语言包 / 音色 / 长度比边界 / 译文来源",
+          "required": [
+            "source",
+            "target"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "target_direction": {
+              "type": "string"
+            },
+            "ocr_lang": {
+              "type": "string"
+            },
+            "voice": {
+              "type": "string"
+            },
+            "ratio_bounds": {},
+            "ratio_basis": {
+              "type": "string",
+              "enum": [
+                "pair",
+                "target",
+                "config"
+              ],
+              "description": "边界来自语言对表 / 目标语言表 / 配置写死"
+            },
+            "translation_sources": {
+              "type": "object"
+            }
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "description": "S6 实际使用的 onnxruntime provider；记录用，不参与判定",
+          "required": [
+            "provider_used"
+          ],
+          "properties": {
+            "provider_used": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "requested": {},
+            "actual": {},
+            "fell_back": {},
+            "accelerated": {},
+            "available": {},
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

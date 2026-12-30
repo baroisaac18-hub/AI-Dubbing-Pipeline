@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ocr.schema.json",
+  "title": "S2 OCR timeline",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "start",
+      "end",
+      "text",
+      "score"
+    ],
+    "properties": {
+      "start": {
+        "type": "number",
+        "minimum": 0
+      },
+      "end": {
+        "type": "number",
+        "minimum": 0
+      },
+      "text": {
+        "type": "string"
+      },
+      "score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}
