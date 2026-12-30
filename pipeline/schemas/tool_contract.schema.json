@@ -1,0 +1,28 @@
+{
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["type", "function"],
+    "properties": {
+      "type": {"type": "string", "enum": ["function"]},
+      "function": {
+        "type": "object",
+        "required": ["name", "description", "parameters"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{2,63}$"},
+          "description": {"type": "string", "minLength": 15},
+          "parameters": {
+            "type": "object",
+            "required": ["type", "properties"],
+            "properties": {
+              "type": {"type": "string", "enum": ["object"]},
+              "properties": {"type": "object"},
+              "required": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

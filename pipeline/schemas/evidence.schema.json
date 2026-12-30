@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "job_id",
+    "source_sha256",
+    "config_sha256",
+    "overall_verdict",
+    "generated_at",
+    "stages"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "minLength": 1},
+    "job_id": {"type": "string", "minLength": 4},
+    "source_path": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_size_bytes": {"type": "integer", "minimum": 1},
+    "config_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "overall_verdict": {"type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "PAUSED", "CANCELLED"]},
+    "reason": {"type": ["string", "null"]},
+    "generated_at": {"type": "string", "minLength": 10},
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "status", "attempts", "duration_sec"],
+        "properties": {
+          "stage": {"type": "string", "pattern": "^s[1-9]$"},
+          "status": {"type": "string", "enum": ["PASS", "FAIL", "BLOCKED", "PAUSED", "SKIPPED", "CANCELLED"]},
+          "exit_code": {"type": ["integer", "null"]},
+          "attempts": {"type": "integer", "minimum": 1},
+          "started_at": {"type": ["string", "null"]},
+          "finished_at": {"type": ["string", "null"]},
+          "duration_sec": {"type": "number", "minimum": 0},
+          "artifact_path": {"type": ["string", "null"]},
+          "artifact_sha256": {"type": ["string", "null"]},
+          "artifact_size_bytes": {"type": ["integer", "null"], "minimum": 0},
+          "schema_ok": {"type": ["boolean", "null"]},
+          "error_kind": {"type": ["string", "null"]},
+          "error_message": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "qc_summary": {"type": ["object", "null"]}
+  }
+}
