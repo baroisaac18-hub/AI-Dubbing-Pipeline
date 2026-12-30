@@ -152,6 +152,20 @@ CPU 的顺序取第一个 `onnxruntime.get_available_providers()` 报告可用�
 实际用哪个以会话的 `get_providers()` 为准，写进 `06_stems/stats.json`，再抄进
 `qc_report.json` 的 `identity.runtime`，所以一份报告能说清是谁跑出来的。
 
+## Agent Platform Layer (6 Components)
+
+In addition to the nine-stage batch CLI (`pipeline.orchestration.orchestrator`), the repository
+now ships six dependency-free modules for agent-driven execution:
+
+| Component | Module | Purpose |
+|---|---|---|
+| Tool Contract | [`pipeline/contracts/tool_contract.py`](pipeline/contracts/tool_contract.py) | OpenAI/MCP-compatible schemas (`export_openai_tools()`) + fail-closed `validate_tool_call()` |
+| Input Validation | [`pipeline/validators/input_validator.py`](pipeline/validators/input_validator.py) | Pre-flight video file + `config.py` invariant validation with SHA-256 bindings |
+| Job Manager | [`pipeline/jobs/job_manager.py`](pipeline/jobs/job_manager.py) | Isolated per-job `work/`/`output/` workspaces, atomic `job.json`, guarded state transitions |
+| Execution Engine | [`pipeline/orchestration/engine.py`](pipeline/orchestration/engine.py) | Connects validation, job state, timeouts, retries, artifact/schema checks, and evidence |
+| Evidence Report | [`pipeline/evidence/report.py`](pipeline/evidence/report.py) | Verifiable `evidence_report.json` bound to `source_sha256`, `config_sha256`, and artifact SHA-256s |
+| Error Recovery | [`pipeline/recovery/recovery.py`](pipeline/recovery/recovery.py) | Deterministic classification (`TRANSIENT`, `USER_ACTION`, `BLOCKED`, `FATAL`), bounded backoff, and `resume_job()` |
+
 ## 文档
 
 | 文件 | 内容 |

@@ -33,5 +33,8 @@ jobs:
       - name: 集成测试（数据流贯通）
         run: python tests/integration/test_offline_flow.py
 
+      - name: 平台六组件测试（Tool Contract / Input Validation / Job Manager / Engine / Evidence / Recovery）
+        run: python tests/integration/test_agent_platform.py
+
   # 完整九阶段需 ffmpeg / tesseract / MDX 模型 / 真实源片，不在 CI 跑。
   # CI 只守"参数契约、数据契约、阶段注册表"不退化。
