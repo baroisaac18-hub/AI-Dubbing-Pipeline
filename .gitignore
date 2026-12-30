@@ -1,7 +1,7 @@
 # 运行中间产物（skills/ 是九阶段实现，必须入库，不要加回来；只忽略本地二进制）
 work/
 output/
-jobs/
+/jobs/
 models/
 skills/bin/
 *.wav
